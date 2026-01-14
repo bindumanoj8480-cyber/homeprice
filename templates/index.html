@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bangalore Home Price Calculator</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Bangalore Home Price Calculator</h2>
+
+    <form method="POST">
+        <label>Location</label>
+        <select name="location" required>
+            <option>Whitefield</option>
+            <option>Electronic City</option>
+            <option>Indiranagar</option>
+            <option>Yelahanka</option>
+            <option>Marathahalli</option>
+        </select>
+
+        <label>Total Square Feet</label>
+        <input type="number" name="sqft" required>
+
+        <label>BHK</label>
+        <input type="number" name="bhk" required>
+
+        <label>Bathrooms</label>
+        <input type="number" name="bath" required>
+
+        <button type="submit">Calculate Price</button>
+    </form>
+
+    {% if price %}
+        <h3>Estimated Price: ₹ {{ price }} Lakhs</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
